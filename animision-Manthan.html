@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opening Page Animation</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+        }
+
+        #loading-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #logo img {
+            width: 500px;
+            animation: logo-animation 1.5s ease-in-out infinite;
+        }
+
+        @keyframes logo-animation {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        #loading-text {
+            margin-top: 20px;
+            font-size: 20px;
+            font-family: Arial, sans-serif;
+            animation: text-animation 1.5s ease-in-out infinite;
+        }
+
+        @keyframes text-animation {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading-wrapper">
+        <div id="logo">
+            <img src="logo1.jpg" alt="Logo2">
+        </div>
+        <div id="loading-text">Milk E-Commerce Store</div>
+    </div>
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                window.location.href = 'home.html'; // Redirect to the main homepage
+            }, 3000); // Adjust the delay time as needed
+        });
+    </script>
+</body>
+</html>
+

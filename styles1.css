@@ -1,0 +1,309 @@
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container and section styling */
+.container, .cart-container, .product-list, .product-detail, .order-container {
+    width: 80%;
+    margin: 50px auto;
+    background-color: #ffffff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+/* Page title styling */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* List and list item styling */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 20px;
+}
+
+/* Link and image styling */
+a {
+    text-decoration: none;
+    color: black;
+    display: block;
+    text-align: center;
+}
+
+a img {
+    width: 100px;
+    height: 100px;
+}
+
+/* Unified button styling with sparkle effect */
+.button, .sparkle-button, .add-to-cart-button, .buy-now-button {
+    padding: 12px 24px;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+    text-align: center;
+    margin: 10px auto;
+}
+
+.button:hover, .sparkle-button:hover, .add-to-cart-button:hover, .buy-now-button:hover {
+    background-color: #45a049;
+}
+
+/* Sparkle button specific styling */
+.sparkle-button::before, .add-to-cart-button::before, .buy-now-button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 80%);
+    transform: scale(0);
+    transition: transform 0.5s ease;
+    z-index: 1;
+}
+
+.sparkle-button:hover::before, .add-to-cart-button:hover::before, .buy-now-button:hover::before {
+    transform: scale(2);
+}
+
+.stars {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: gold;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sparkle-button:hover .stars, .add-to-cart-button:hover .stars, .buy-now-button:hover .stars {
+    display: block;
+    filter: drop-shadow(0 0 10px #fffdef);
+}
+
+/* Cart items and table styling */
+.cart-items .cart-item, table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #dddddd;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* Cart total section styling */
+.cart-total {
+    text-align: right;
+    margin-top: 20px;
+}
+
+/* Cart item individual styling */
+.cart-items .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.cart-item .item-quantity {
+    width: 50px;
+}
+
+/* Product detail page specific styling */
+.product-detail {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+#product-image {
+    max-width: 100%;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#product-description {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+#product-price {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Reset default margins and paddings */
+body, h1, #ordered-items {
+    margin: 10px;
+    padding: 10px;
+}
+
+/* Additional styles for specific elements */
+#ordered-items {
+    margin-top: 50px;
+    padding: 30px;
+    border: 1px solid #ccc;
+}
+
+/* Product gallery and details styling */
+.product-gallery {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.product-gallery img {
+    width: 100%;
+    border: 1px solid #ddd;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+.thumbnails {
+    display: flex;
+    justify-content: space-between;
+}
+
+.thumbnails img {
+    width: 30%;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    padding: 5px;
+}
+
+.product-details {
+    flex: 2;
+}
+
+.product-details h2 {
+    margin-top: 0;
+}
+
+.price {
+    font-size: 24px;
+    color: #b12704;
+    margin: 10px 0;
+}
+
+.rating {
+    font-size: 20px;
+    color: #ffa41c;
+    margin-bottom: 10px;
+}
+
+.description {
+    margin: 20px 0;
+}
+
+.reviews {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.reviews h3 {
+    margin-top: 0;
+}
+
+.review {
+    margin-bottom: 20px;
+}
+
+.review p {
+    margin: 5px 0;
+}
+
+/* Order confirmation page CSS */
+.order-item {
+    margin-bottom: 10px;
+}
+
+.order-total {
+    text-align: right;
+    margin-top: 20px;
+}
+
+/* Payment container styling */
+.payment-container {
+    width: 50%;
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: #ffffff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.payment-container h1 {
+    color: #333;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.payment-container form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.payment-container label {
+    margin: 10px 0 5px;
+    width: 100%;
+    text-align: left;
+}
+
+.payment-container input {
+    margin-bottom: 20px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Footer styling */
+.footer {
+    background-color: #232f3e;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}

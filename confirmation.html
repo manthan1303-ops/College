@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" href="stylesc.css">
+</head>
+<body>
+    <div class="confirmation-container">
+        <div class="header">
+            <h1>Order Confirmation</h1>
+            <p>Thank you for your purchase!</p>
+        </div>
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            <p>Order Number: <span id="order-number">1234567890</span></p>
+            <p>Order Date: <span id="order-date">2024-08-03</span></p>
+        </div>
+        <div class="delivery-address">
+            <h2>Delivery Address</h2>
+            <p id="address-line1">123 Main St</p>
+            <p id="address-line2">Apt 4B</p>
+            <p id="city-state-zip">New York, NY 10001</p>
+        </div>
+        <div class="payment-info">
+            <h2>Payment Information</h2>
+            <p>Payment Method: <span id="payment-method">Visa ending in 1234</span></p>
+            <p>Total Amount: <span id="total-amount">$123.45</span></p>
+        </div>
+        <div class="order-items">
+            <h2>Items Ordered</h2>
+            <ul id="items-list">
+                <li>Item 1 - $30.00</li>
+                <li>Item 2 - $50.00</li>
+                <li>Item 3 - $43.45</li>
+            </ul>
+        </div>
+        <div class="order-status">
+            <h2>Order Status</h2>
+            <p>Your order is confirmed and will be shipped soon.</p>
+        </div>
+        <div class="actions">
+            <button id="view-order-details">View Order Details</button>
+            <button id="continue-shopping">Continue Shopping</button>
+        </div>
+    </div>
+    <script src="scriptc.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Now</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f4;
+        }
+
+        .buy-now-container {
+            width: 80%;
+            max-width: 1200px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        table th, table td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .order-button {
+            position: relative;
+            padding: 10px;
+            width: 200px;
+            height: 60px;
+            border: 0;
+            border-radius: 5px;
+            background-color: #00fffc;
+            outline: none;
+            cursor: pointer;
+            color: #000;
+            transition: .3s ease-in-out;
+            overflow: hidden;
+            font-weight: 700;
+            display: block;
+            margin: 20px auto;
+        }
+
+        .order-button:hover {
+            background-color: #00fffc;
+        }
+        
+        .order-button:active {
+            transform: scale(.9);
+        }
+
+        .order-button .fa-truck {
+            position: absolute;
+            z-index: 2;
+            top: 50%; 
+            left: -10%;
+            font-size: 2em;
+            transform: translate(-50%, -50%);
+        }
+        
+        .order-button .fa-box {
+            position: absolute;
+            z-index: 3;
+            top: -20%; 
+            left: 52%;
+            font-size: 1.2em;
+            transform: translate(-50%, -50%);
+            color: gold;
+        }
+
+        .order-button span {
+            position: absolute;
+            z-index: 3;
+            left: 50%;
+            top: 50%;
+            font-size: 1.3em;
+            color: #000;
+            transform: translate(-50%, -50%);
+        }
+
+        .order-button span.place-order {
+            opacity: 1;
+        }
+
+        .order-button span.ordered {
+            opacity: 0;
+        }
+
+        .order-button.clicked .fa-truck {
+            animation: truck 2s ease-in-out forwards;
+        }
+
+        .order-button.clicked .fa-box {
+            animation: box 2s ease-in-out forwards;
+        }
+
+        .order-button.clicked span.place-order {
+            animation: txt1 2s ease-in-out forwards;
+        }
+
+        .order-button.clicked span.ordered {
+            animation: txt2 2s ease-in-out forwards;
+        }
+
+        @keyframes truck {
+            0% { left: -10%; }
+            40%, 55% { left: 50%; }
+            100% { left: 110%; }
+        }
+
+        @keyframes box {
+            0%, 40% { top: -20%; left: -5%; }
+            55% { top: 37%; left: 52%; }
+            100% { top: 37%; left: 110%; }
+        }
+
+        @keyframes txt1 {
+            0% { opacity: 1; }
+            20%, 100% { opacity: 0; }
+        }
+
+        @keyframes txt2 {
+            0%, 80% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="buy-now-container">
+        <h1>Confirm Your Order</h1>
+        <table id="order-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="order">
+                <!-- Order items will be dynamically added here -->
+            </tbody>
+        </table>
+        <div class="order-total">
+            <h2>Total: Rs<span id="order-total-price">0.00</span></h2>
+        </div>
+        <button class="order-button">
+            <span class="place-order">Place Order</span>
+            <span class="ordered"><i class="fa-solid fa-circle-check"></i> Ordered</span>
+            <i class="fa-solid fa-truck"></i>
+            <i class="fas fa-box"></i>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let orderTable = document.getElementById('order');
+            let totalPrice = 0;
+
+            cart.forEach(product => {
+                let row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${product.name}</td>
+                    <td>$${product.price}</td>
+                    <td>${product.quantity}</td>
+                    <td>$${(product.price * product.quantity).toFixed(2)}</td>
+                `;
+
+                orderTable.appendChild(row);
+                totalPrice += product.price * product.quantity;
+            });
+
+            document.getElementById('order-total-price').innerText = totalPrice.toFixed(2);
+        });
+
+        const orderButtons = document.querySelectorAll('.order-button');
+    
+        orderButtons.forEach(button => {
+            button.addEventListener('click', orderClick);
+        });
+    
+        function orderClick() {
+            let button = this;
+            button.classList.add('clicked');
+    
+            // Clear cart and simulate order placement after 2 seconds
+            setTimeout(() => {
+                button.classList.remove('clicked');
+                localStorage.removeItem('cart');
+               
+                window.location.href = 'home.html'; // Redirect to homepage or confirmation page
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

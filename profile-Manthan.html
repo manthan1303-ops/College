@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        header {
+            background-color: #222f3e;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            background-color: #222f3e;
+            color: #fff;
+            padding: 0;
+            text-align: center;
+            margin-top: 0;
+        }
+        nav a {
+            color: #ddd;
+            margin: 0 15px;
+            text-decoration: none;
+            display: inline-block;
+            padding: 15px 0;
+        }
+        nav a:hover {
+            background-color: #ff9900;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .profile-container {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .profile-header img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            margin-right: 20px;
+            transition: transform 0.3s ease;
+        }
+        .profile-header img:hover {
+            transform: scale(1.1);
+        }
+        .profile-header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #333;
+        }
+        .profile-header p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            border-bottom: 2px solid #ff9900;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .section .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .section .item:hover {
+            background-color: #f9f9f9;
+            transform: translateY(-3px);
+        }
+        .section .item h3 {
+            margin: 0;
+            color: #333;
+        }
+        .section .item p {
+            margin: 0;
+            color: #666;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-group textarea {
+            resize: vertical;
+        }
+        .form-group button {
+            background-color: #ff9900;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .form-group button:hover {
+            background-color: #e68a00;
+        }
+        footer {
+            background-color: #222f3e;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="orders.html">Orders</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <img src="https://via.placeholder.com/150" alt="Profile Picture">
+            <div>
+                <h1>John Doe</h1>
+                <p>Email: <input type="email" id="email" value="john.doe@example.com"></p>
+                <p>Member Since: <input type="text" value="January 2021" readonly></p>
+                <button onclick="updateEmail()">Update Email</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Order History</h2>
+            <form id="order-form">
+                <div class="item">
+                    <div>
+                        <h3>Order #1234</h3>
+                        <p>Placed on: 2024-07-15</p>
+                    </div>
+                    <div>
+                        <p>Rs 45.00</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div>
+                        <h3>Order #5678</h3>
+                        <p>Placed on: 2024-07-20</p>
+                    </div>
+                    <div>
+                        <p>Rs 78.00</p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2>Address Book</h2>
+            <form id="address-form">
+                <div class="item">
+                    <div>
+                        <label for="home-address">Home Address</label>
+                        <textarea id="home-address" rows="3">123 Main St, Apt 4B, Springfield, IL 62704</textarea>
+                    </div>
+                </div>
+                <div class="item">
+                    <div>
+                        <label for="office-address">Office Address</label>
+                        <textarea id="office-address" rows="3">456 Elm St, Suite 101, Springfield, IL 62704</textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="button" onclick="updateAddresses()">Update Addresses</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2>Payment Methods</h2>
+            <form id="payment-form">
+                <div class="item">
+                    <div>
+                        <label for="visa">Visa ****1234</label>
+                        <input type="text" id="visa" value="Expires: 12/2025" readonly>
+                    </div>
+                </div>
+                <div class="item">
+                    <div>
+                        <label for="mastercard">MasterCard ****5678</label>
+                        <input type="text" id="mastercard" value="Expires: 11/2024" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="button" onclick="updatePaymentMethods()">Update Payment Methods</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 My E-commerce Site. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function updateEmail() {
+            const email = document.getElementById('email').value;
+            alert(`Email updated to: ${email}`);
+            // Here, you can add code to send the updated email to the server
+        }
+
+        function updateAddresses() {
+            const homeAddress = document.getElementById('home-address').value;
+            const officeAddress = document.getElementById('office-address').value;
+            alert(`Addresses updated:\nHome Address: ${homeAddress}\nOffice Address: ${officeAddress}`);
+            // Here, you can add code to send the updated addresses to the server
+        }
+
+        function updatePaymentMethods() {
+            alert('Payment methods cannot be updated here. Please contact support.');
+            // Here, you can add code to handle payment method updates or provide instructions for contacting support
+        }
+    </script>
+
+</body>
+</html>

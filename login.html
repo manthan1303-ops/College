@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 300px;
+            margin: auto;
+            padding-top: 50px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        
+    .sparkle-button {
+        background-color: #4CAF50;
+        color: #fff;
+        font-size: 20px;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.3s ease;
+    }
+
+    .sparkle-button::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 80%);
+        transform: scale(0);
+        transition: transform 0.5s ease;
+        z-index: 1; /* Ensures pseudo-element is behind the stars */
+    }
+
+    .sparkle-button:hover::before {
+        transform: scale(2);
+    }
+
+    .sparkle-button:hover {
+        background-color: #45a049; /* Darker shade of green */
+    }
+
+    .sparkle-button:hover .stars {
+        display: block;
+        filter: drop-shadow(0 0 10px #fffdef);
+    }
+
+    .stars {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 24px;
+        color: gold;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 2; /* Stars are above the pseudo-element */
+    }
+        .link {
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Login Page</h2>
+        <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required>
+        </div>
+        <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required>
+        </div>
+        <button class="sparkle-button" onclick="login()">Login<span class="stars">Login</span></button>
+        <a href="register.html" class="link">Don't have an account? Register here</a>
+    </div>
+
+    <script>
+        function login() {
+            // Get the values from the input fields
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Perform your login validation here (e.g., check against a database)
+            // For this example, let's assume the login is always successful if email and password are not empty
+            if(email && password) {
+                // If login is successful, redirect to the home page
+                window.location.href = 'home.html';
+            } else {
+                // Display an error message if the login fails
+                alert('Please enter both email and password.');
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f4;
+        }
+
+        .cart-container {
+            width: 80%;
+            max-width: 1200px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        table th, table td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-total {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .cart-button {
+            position: relative;
+            padding: 10px;
+            width: 200px;
+            height: 60px;
+            border: 0;
+            border-radius: 5px;
+            background-color: #00fffc;
+            outline: none;
+            cursor: pointer;
+            color: #000;
+            transition: .3s ease-in-out;
+            overflow: hidden;
+            font-weight: 700;
+        }
+
+        .cart-button:hover {
+            background-color: #00fffc;
+        }
+        
+        .cart-button:active {
+            transform: scale(.9);
+        }
+
+        .cart-button .fa-cart-shopping {
+            position: absolute;
+            z-index: 2;
+            top: 50%; 
+            left: -10%;
+            font-size: 2em;
+            transform: translate(-50%, -50%);
+        }
+        
+        .cart-button .fa-box {
+            position: absolute;
+            z-index: 3;
+            top: -20%; 
+            left: 52%;
+            font-size: 1.2em;
+            transform: translate(-50%, -50%);
+            color: gold;
+        }
+
+        .cart-button span {
+            position: absolute;
+            z-index: 3;
+            left: 50%;
+            top: 50%;
+            font-size: 1.3em;
+            color: #000;
+            transform: translate(-50%, -50%);
+        }
+
+        .cart-button span.add-to-cart {
+            opacity: 1;
+        }
+
+        .cart-button span.added {
+            opacity: 0;
+        }
+
+        .cart-button.clicked .fa-cart-shopping {
+            animation: truck 2s ease-in-out forwards;
+        }
+
+        .cart-button.clicked .fa-box {
+            animation: box 2s ease-in-out forwards;
+        }
+
+        .cart-button.clicked span.add-to-cart {
+            animation: txt1 2s ease-in-out forwards;
+        }
+
+        .cart-button.clicked span.added {
+            animation: txt2 2s ease-in-out forwards;
+        }
+
+        @keyframes truck {
+            0% { left: -10%; }
+            40%, 55% { left: 50%; }
+            100% { left: 110%; }
+        }
+
+        @keyframes box {
+            0%, 40% { top: -20%; left: -5%; }
+            55% { top: 37%; left: 52%; }
+            100% { top: 37%; left: 110%; }
+        }
+
+        @keyframes txt1 {
+            0% { opacity: 1; }
+            20%, 100% { opacity: 0; }
+        }
+
+        @keyframes txt2 {
+            0%, 80% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-container">
+        <h1>Your Shopping Cart</h1>
+        <table id="cart-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody id="cart">
+                <!-- Cart items will be dynamically added here -->
+            </tbody>
+        </table>
+        <div class="cart-total">
+            <h2>Total: Rs<span id="total-price">0.00</span></h2>
+        </div>
+        <button class="cart-button" id="proceed-to-order">
+            <span class="add-to-cart">Proceed to Order</span>
+            <span class="added"><i class="fa-solid fa-circle-check"></i> Done</span>
+            <i class="fa-solid fa-cart-shopping"></i>
+            <i class="fas fa-box"></i>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let cartTable = document.getElementById('cart');
+            let totalPrice = 0;
+
+            cart.forEach((product, index) => {
+                let row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${product.name}</td>
+                    <td>$${product.price}</td>
+                    <td>${product.quantity}</td>
+                    <td>$${(product.price * product.quantity).toFixed(2)}</td>
+                    <td><button class="remove" data-index="${index}">Remove</button></td>
+                `;
+
+                cartTable.appendChild(row);
+                totalPrice += product.price * product.quantity;
+            });
+
+            document.getElementById('total-price').innerText = totalPrice.toFixed(2);
+
+            document.querySelectorAll('.remove').forEach(button => {
+                button.addEventListener('click', function() {
+                    let index = this.getAttribute('data-index');
+                    cart.splice(index, 1);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    location.reload();
+                });
+            });
+        });
+
+        const cartButtons = document.querySelectorAll('.cart-button');
+    
+        cartButtons.forEach(button => {
+            button.addEventListener('click', cartClick);
+        });
+    
+        function cartClick() {
+            let button = this;
+            button.classList.add('clicked');
+    
+            // Redirect to the buy now page after 2 seconds
+            setTimeout(() => {
+                button.classList.remove('clicked');
+                window.location.href = 'buynow.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
